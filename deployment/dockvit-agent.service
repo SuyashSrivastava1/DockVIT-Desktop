@@ -1,0 +1,28 @@
+[Unit]
+Description=DockVIT Background Provisioning & Monitoring Agent
+Documentation=https://github.com/university/dockvit
+After=network-online.target docker.service
+Requires=docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# NOTE: Docker socket access (/var/run/docker.sock) is effectively root-equivalent.
+# DockVIT isolates privileged Docker operations inside this agent behind a strict
+# allowlisted Unix domain socket (/run/dockvit/agent.sock) with token + SO_PEERCRED checks.
+User=root
+Group=dockvit
+WorkingDirectory=/opt/dockvit/app
+EnvironmentFile=-/etc/dockvit/dockvit.env
+ExecStart=/usr/bin/dockvit-agent
+Restart=on-failure
+RestartSec=5
+RuntimeDirectory=dockvit
+RuntimeDirectoryMode=0750
+StateDirectory=dockvit
+LogsDirectory=dockvit
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

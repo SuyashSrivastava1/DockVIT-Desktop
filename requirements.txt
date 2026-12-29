@@ -1,0 +1,7 @@
+PySide6==6.12.1
+supabase==2.34.3
+docker==7.2.0
+psutil==7.2.2
+pydantic==2.14.4
+pydantic-settings==2.16.4
+httpx==0.28.1

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=DockVIT
+Comment=University Docker & NVIDIA H100 Infrastructure Controller
+Exec=/usr/bin/dockvit
+Icon=dockvit
+Terminal=false
+Categories=System;Development;
+StartupNotify=true
