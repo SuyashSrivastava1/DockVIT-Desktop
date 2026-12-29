@@ -19,9 +19,18 @@ dependencies = [
 ]
 
 [project.scripts]
-dockvit = "main:main"
-dockvit-agent = "agent.main:main"
+dockvit = "dockvit.desktop.app:main"
+dockvit-agent = "dockvit.agent.main:main"
+
+[tool.setuptools.packages.find]
+include = ["dockvit*"]
+
+[tool.setuptools.package-data]
+"dockvit.desktop" = ["theme/*.qss", "resources/icons/*.svg"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--import-mode=importlib"
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

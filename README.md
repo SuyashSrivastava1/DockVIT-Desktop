@@ -16,11 +16,39 @@ python main.py          # Direct local mode (no login)
 python main.py --demo   # Simulated 2× H100 & mock data
 ```
 
+`python -m dockvit` is equivalent to `python main.py`. The background agent runs with `python -m dockvit.agent`.
+
+## Project Layout
+```text
+main.py              Launcher for the desktop app
+dockvit/
+  core/              Settings, credentials, validation, locking, logging, expiry rules
+  models/            Pydantic models shared by the desktop and the agent
+  services/          Docker, GPU, system, Supabase, provisioning, and agent clients
+  agent/             Background agent run by systemd
+  desktop/           PySide6 application
+    pages/           One module per screen
+    shell/           Sidebar and top bar
+    widgets/         Reusable cards, tables, charts, and dialogs
+    theme/           Colour tokens and stylesheet
+    workers/         Background tasks that keep the window responsive
+    resources/       Icons
+scripts/             Provisioning scripts run by the agent
+reference/           The professor's original scripts, kept unmodified
+supabase/            Database migrations
+deployment/          .deb packaging and systemd unit
+docs/                Architecture, installation, security, and troubleshooting
+tests/               unit/ (no window needed) and ui/ (runs offscreen)
+```
+See [docs/architecture.md](docs/architecture.md) for how the parts fit together.
+
 ## Running Tests
 ```bash
-QT_QPA_PLATFORM=offscreen python -m pytest -v
+python -m pytest            # everything
+python -m pytest tests/unit # without the UI tests
 ```
 
 ## Verification Status Matrix
 - **Verified Locally**: Automated tests for direct no-login startup, security/redaction, validation, Docker service, GPU parsing, provisioning & locking, Agent recovery/expiry, Direct Local Provisioning, and offscreen PySide6 GUI.
-- **Awaiting Ubuntu H100 Server Validation**: Live Supabase sync with `DOCKVIT_CONTROLLER_SECRET`, real `nvidia-smi` on 2× H100, real `custom-ubuntu-ssh` container creation, `.deb` installation & `systemd` service startup.
+- **Verified in an Ubuntu 24.04 Container**: `.deb` build, installation, and removal; `systemd` service startup; desktop launch on X11; and `dockvit` group access, with a simulated Docker API.
+- **Awaiting Ubuntu H100 Server Validation**: Live Supabase sync with `DOCKVIT_CONTROLLER_SECRET`, real `nvidia-smi` on 2× H100, and real `custom-ubuntu-ssh` container creation.

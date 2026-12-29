@@ -3,7 +3,7 @@ title = DockVIT
 project_dir = .
 input_file = main.py
 exec_directory = dist
-icon = assets/icons/dockvit.svg
+icon = dockvit/desktop/resources/icons/dockvit.svg
 
 [python]
 python_path = /opt/dockvit/venv/bin/python3

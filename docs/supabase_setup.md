@@ -19,8 +19,8 @@ To connect the Employee Website queue to the professor's machine without any des
      VALUES ('professor-ubuntu-h100', encode(digest('<YOUR_GENERATED_SECRET>', 'sha256'), 'hex'));
      ```
 3. **Configure Desktop & Agent**:
-   - Edit `/etc/dockvit/dockvit.env` (`chmod 0640`) and set:
+   - Edit `/etc/dockvit/dockvit.env` (owner `root:dockvit`, mode `0640`) and set:
      - `SUPABASE_URL`
      - `SUPABASE_ANON_KEY` (public anon key only — never `service_role`)
      - `DOCKVIT_CONTROLLER_SECRET=<YOUR_GENERATED_SECRET>`
-   - Restart the agent: `sudo systemctl restart dockvit-agent.service`.
+   - Restart the agent with `sudo systemctl restart dockvit-agent.service`, and reopen the desktop.

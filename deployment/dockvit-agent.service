@@ -21,6 +21,7 @@ RuntimeDirectory=dockvit
 RuntimeDirectoryMode=0750
 StateDirectory=dockvit
 LogsDirectory=dockvit
+LogsDirectoryMode=0750
 StandardOutput=journal
 StandardError=journal
 
